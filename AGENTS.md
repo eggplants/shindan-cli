@@ -10,7 +10,12 @@ mise run pytest-cov    # カバレッジ付きテスト
 mise run ruff          # Lint + フォーマット確認
 mise run ty            # 型チェック
 mise run build         # パッケージビルド
+
+mise run renovate-validate  # .github/renovate.json の検査
+mise run renovate-dry-run   # Renovate が上げる更新の一覧（何も変更しない）
 ```
+
+Renovate（`.github/renovate.json`）が、Actions とイメージのダイジェスト、`mise.toml` のツール、`uv.lock` を月に一度更新する。`latest` のツールは Renovate が扱わないため、`mise.toml` のツールはバージョンを固定している。
 
 > `mise run` の代わりに `uv run <tool>` でも実行可能。
 
